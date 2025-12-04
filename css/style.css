@@ -979,5 +979,60 @@ footer {
     .nav-overlay {
         display: none !important;
     }
+    /* Добавьте в конец style.css */
+
+/* ГАРАНТИРОВАННАЯ РАБОТА МОБИЛЬНОГО МЕНЮ */
+#mobileMenuBtn {
+    display: none;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1002;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* На мобильных - всегда показываем и делаем кликабельной */
+@media (max-width: 768px) {
+    #mobileMenuBtn {
+        display: flex !important;
+        position: relative !important;
+        z-index: 9999 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        background: #3498db !important;
+        color: white !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 8px !important;
+        border: none !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.5rem !important;
+    }
+    
+    #mobileMenuBtn:hover {
+        background: #2980b9 !important;
+        transform: scale(1.05) !important;
+    }
+    
+    #mobileMenuBtn i {
+        pointer-events: none;
+    }
+}
+
+/* Для десктопов скрываем кнопку */
+@media (min-width: 769px) {
+    #mobileMenuBtn {
+        display: none !important;
+    }
+}
 }
 }

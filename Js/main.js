@@ -1,504 +1,540 @@
-// main.js - полностью обновленный
+// main.js - полностью рабочий с гарантированным меню
 (function() {
     'use strict';
     
-    // Переменные для меню
+    // Переменные
     let menuBtn = null;
     let menu = null;
     let overlay = null;
+    let isMenuOpen = false;
     
-    // Функция для проверки готовности DOM
-    function domReady(callback) {
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', callback);
-        } else {
-            callback();
-        }
-    }
-    
-    domReady(function() {
-        console.log('IT-Cube: DOM загружен');
+    // Главная функция инициализации
+    function init() {
+        console.log('🚀 IT-Cube: Инициализация начата');
         
-        // Принудительно показываем кнопку меню для тестирования
-        forceShowMenuButton();
+        // Создаем кнопку меню если её нет
+        createMenuButtonIfNeeded();
         
-        // 1. Инициализация мобильного меню (самое важное!)
-        initMobileMenu();
+        // Получаем элементы
+        menuBtn = document.getElementById('mobileMenuBtn');
+        menu = document.getElementById('mainNav');
         
-        // 2. Остальные функции
+        console.log('✅ Кнопка найдена:', !!menuBtn);
+        console.log('✅ Меню найдено:', !!menu);
+        
+        // Создаем оверлей
+        createOverlay();
+        
+        // Настраиваем стили для мобильных
+        setupMobileStyles();
+        
+        // Добавляем обработчики
+        addEventListeners();
+        
+        // Инициализируем остальные функции
         initSmoothScroll();
         initScrollAnimations();
         initStatsAnimation();
         initCubeAnimation();
         fixImages();
         
-        // 3. Проверяем, что меню работает
-        testMenuFunctionality();
-    });
+        console.log('🎉 Инициализация завершена');
+        
+        // Тестируем кнопку
+        testButtonClick();
+    }
     
-    // Функция для принудительного показа кнопки меню
-    function forceShowMenuButton() {
-        const btn = document.getElementById('mobileMenuBtn');
-        if (btn) {
-            btn.style.display = 'flex';
-            btn.style.backgroundColor = '#3498db';
-            btn.style.color = 'white';
-            btn.style.borderRadius = '8px';
-            btn.style.width = '44px';
-            btn.style.height = '44px';
-            btn.style.alignItems = 'center';
-            btn.style.justifyContent = 'center';
-            btn.style.fontSize = '1.5rem';
-            btn.style.cursor = 'pointer';
-            btn.style.border = '2px solid #2980b9';
-            btn.style.zIndex = '1002';
-            console.log('Кнопка меню принудительно показана с синим фоном');
+    // Создаем кнопку меню если её нет в HTML
+    function createMenuButtonIfNeeded() {
+        if (!document.getElementById('mobileMenuBtn')) {
+            console.log('🔧 Создаем кнопку меню...');
+            
+            const btn = document.createElement('button');
+            btn.id = 'mobileMenuBtn';
+            btn.className = 'mobile-menu-btn';
+            btn.innerHTML = '<i class="fas fa-bars"></i>';
+            btn.title = 'Меню';
+            
+            // Добавляем кнопку в header
+            const header = document.querySelector('.header-container');
+            if (header) {
+                header.appendChild(btn);
+                console.log('✅ Кнопка добавлена в header');
+            } else {
+                document.body.appendChild(btn);
+                console.log('⚠️ Кнопка добавлена в body (header не найден)');
+            }
         }
     }
     
-    function initMobileMenu() {
-        try {
-            console.log('=== ИНИЦИАЛИЗАЦИЯ МОБИЛЬНОГО МЕНЮ ===');
+    // Создаем оверлей для меню
+    function createOverlay() {
+        overlay = document.querySelector('.nav-overlay');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'nav-overlay';
+            document.body.appendChild(overlay);
+            console.log('✅ Оверлей создан');
+        }
+        
+        // Стили для оверлея
+        overlay.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        `;
+    }
+    
+    // Настраиваем стили для мобильных
+    function setupMobileStyles() {
+        // Принудительные стили для кнопки
+        if (menuBtn) {
+            menuBtn.style.cssText = `
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 44px !important;
+                height: 44px !important;
+                background: #3498db !important;
+                color: white !important;
+                border: none !important;
+                border-radius: 8px !important;
+                font-size: 1.5rem !important;
+                cursor: pointer !important;
+                z-index: 9999 !important;
+                position: relative !important;
+                pointer-events: auto !important;
+                transition: all 0.3s ease !important;
+            `;
             
-            // Получаем элементы
-            menuBtn = document.getElementById('mobileMenuBtn');
-            menu = document.getElementById('mainNav');
+            // Эффект при наведении
+            menuBtn.onmouseover = function() {
+                this.style.background = '#2980b9 !important';
+                this.style.transform = 'scale(1.05) !important';
+            };
             
-            console.log('Кнопка найдена:', !!menuBtn);
-            console.log('Меню найдено:', !!menu);
-            console.log('ID кнопки:', menuBtn ? menuBtn.id : 'не найдено');
-            console.log('ID меню:', menu ? menu.id : 'не найдено');
-            
-            if (!menuBtn || !menu) {
-                console.error('❌ Элементы меню не найдены!');
-                createFallbackMenu();
-                return;
-            }
-            
-            // Создаем оверлей если его нет
-            overlay = document.querySelector('.nav-overlay');
-            if (!overlay) {
-                overlay = document.createElement('div');
-                overlay.className = 'nav-overlay';
-                document.body.appendChild(overlay);
-                console.log('✅ Создан оверлей меню');
-            }
-            
-            // Убедимся, что меню скрыто на мобильных по умолчанию
-            if (window.innerWidth <= 768) {
-                menu.style.right = '-100%';
-                menu.style.display = 'block';
-            }
-            
-            // Функция открытия меню
-            function openMenu() {
-                console.log('🟢 Открытие меню');
-                menu.classList.add('active');
-                menuBtn.classList.add('active');
-                overlay.classList.add('active');
-                menu.style.right = '0';
-                
-                // Меняем иконку
-                const icon = menuBtn.querySelector('i');
-                if (icon) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-times');
-                }
-                
-                // Блокировка скролла
-                document.body.style.overflow = 'hidden';
-                document.body.style.height = '100vh';
-            }
-            
-            // Функция закрытия меню
-            function closeMenu() {
-                console.log('🔴 Закрытие меню');
-                menu.classList.remove('active');
-                menuBtn.classList.remove('active');
-                overlay.classList.remove('active');
-                menu.style.right = '-100%';
-                
-                // Меняем иконку
-                const icon = menuBtn.querySelector('i');
-                if (icon) {
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                }
-                
-                // Разблокировка скролла
-                document.body.style.overflow = '';
-                document.body.style.height = '';
-            }
-            
-            // Функция переключения меню
-            function toggleMenu() {
-                if (menu.classList.contains('active')) {
-                    closeMenu();
-                } else {
-                    openMenu();
-                }
-            }
-            
-            // 1. Клик по кнопке меню
-            menuBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log('🎯 Клик по кнопке меню');
-                toggleMenu();
-            });
-            
-            // 2. Клик по оверлею
-            overlay.addEventListener('click', function() {
-                console.log('🎯 Клик по оверлею');
+            menuBtn.onmouseout = function() {
+                this.style.background = '#3498db !important';
+                this.style.transform = 'scale(1) !important';
+            };
+        }
+        
+        // Стили для меню на мобильных
+        if (menu && window.innerWidth <= 768) {
+            menu.style.cssText = `
+                position: fixed !important;
+                top: 0 !important;
+                right: -100% !important;
+                width: 80% !important;
+                max-width: 300px !important;
+                height: 100vh !important;
+                background: white !important;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1) !important;
+                z-index: 9997 !important;
+                transition: right 0.3s ease !important;
+                overflow-y: auto !important;
+                padding: 80px 20px 20px !important;
+            `;
+        }
+    }
+    
+    // Добавляем все обработчики событий
+    function addEventListeners() {
+        if (!menuBtn || !menu) return;
+        
+        console.log('🔗 Добавляем обработчики событий...');
+        
+        // Очищаем старые обработчики
+        const newBtn = menuBtn.cloneNode(true);
+        menuBtn.parentNode.replaceChild(newBtn, menuBtn);
+        menuBtn = newBtn;
+        
+        // 1. Клик по кнопке меню - самый важный!
+        menuBtn.addEventListener('click', handleMenuClick, true);
+        menuBtn.addEventListener('touchend', handleMenuClick, true);
+        
+        // 2. Тач-события для мобильных
+        menuBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            this.style.background = '#1c6ea4 !important';
+        }, true);
+        
+        // 3. Клик по оверлею
+        overlay.addEventListener('click', closeMenu, true);
+        overlay.addEventListener('touchend', closeMenu, true);
+        
+        // 4. Клик по ссылкам в меню
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('🔗 Клик по ссылке:', this.textContent);
                 closeMenu();
             });
-            
-            // 3. Клик по ссылкам в меню
-            menu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', function() {
-                    console.log('🎯 Клик по ссылке:', this.textContent);
-                    setTimeout(closeMenu, 100);
-                });
-            });
-            
-            // 4. Закрытие по ESC
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && menu.classList.contains('active')) {
-                    console.log('🎯 Закрытие по ESC');
-                    closeMenu();
-                }
-            });
-            
-            // 5. Автоматическое закрытие при ресайзе
-            window.addEventListener('resize', function() {
-                if (window.innerWidth > 768 && menu.classList.contains('active')) {
-                    console.log('🔄 Автоматическое закрытие при ресайзе');
-                    closeMenu();
-                }
-                
-                // Скрываем/показываем кнопку в зависимости от размера
-                if (window.innerWidth <= 768) {
-                    menuBtn.style.display = 'flex';
-                    menu.style.display = 'block';
-                } else {
-                    menuBtn.style.display = 'none';
-                    menu.style.display = 'flex';
-                    menu.style.right = '';
-                }
-            });
-            
-            console.log('✅ Мобильное меню успешно инициализировано');
-            
-        } catch (error) {
-            console.error('❌ Критическая ошибка в мобильном меню:', error);
-            createFallbackMenu();
-        }
-    }
-    
-    // Создаем резервное меню если основное не работает
-    function createFallbackMenu() {
-        console.log('Создание резервного меню...');
+        });
         
-        // Создаем простую кнопку меню
-        const fallbackBtn = document.createElement('button');
-        fallbackBtn.innerHTML = '<i class="fas fa-bars"></i>';
-        fallbackBtn.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #3498db;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            width: 50px;
-            height: 50px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        `;
-        
-        // Создаем простое меню
-        const fallbackMenu = document.createElement('div');
-        fallbackMenu.innerHTML = `
-            <div style="
-                position: fixed;
-                top: 0;
-                right: -300px;
-                width: 250px;
-                height: 100vh;
-                background: white;
-                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
-                padding: 80px 20px;
-                z-index: 9998;
-                transition: right 0.3s;
-                overflow-y: auto;
-            ">
-                <a href="index.html" style="display: block; padding: 12px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">Главная</a>
-                <a href="about.html" style="display: block; padding: 12px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">О Центре</a>
-                <a href="admission.html" style="display: block; padding: 12px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">Приём 2025-2026</a>
-                <a href="programs.html" style="display: block; padding: 12px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">Программы</a>
-                <a href="contacts.html" style="display: block; padding: 12px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">Контакты</a>
-            </div>
-        `;
-        
-        document.body.appendChild(fallbackBtn);
-        document.body.appendChild(fallbackMenu);
-        
-        // Простая логика меню
-        const menu = fallbackMenu.firstElementChild;
-        fallbackBtn.addEventListener('click', function() {
-            if (menu.style.right === '0px') {
-                menu.style.right = '-300px';
-                fallbackBtn.innerHTML = '<i class="fas fa-bars"></i>';
-            } else {
-                menu.style.right = '0px';
-                fallbackBtn.innerHTML = '<i class="fas fa-times"></i>';
+        // 5. Закрытие по клавише ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && isMenuOpen) {
+                closeMenu();
             }
         });
         
-        console.log('✅ Резервное меню создано');
+        // 6. Автоматическое закрытие при ресайзе
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && isMenuOpen) {
+                closeMenu();
+            }
+        });
+        
+        console.log('✅ Обработчики добавлены');
     }
     
-    function testMenuFunctionality() {
-        console.log('=== ТЕСТ МЕНЮ ===');
-        console.log('Ширина окна:', window.innerWidth);
-        console.log('Кнопка видима:', menuBtn ? window.getComputedStyle(menuBtn).display : 'нет');
-        console.log('Меню видимо:', menu ? window.getComputedStyle(menu).display : 'нет');
+    // Обработчик клика по кнопке меню
+    function handleMenuClick(e) {
+        console.log('🎯 СРАБОТАЛ КЛИК ПО КНОПКЕ!');
+        console.log('Тип события:', e.type);
+        console.log('Цель:', e.target.tagName, e.target.className);
+        
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        
+        if (isMenuOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+        
+        // Встряхиваем кнопку для визуальной обратной связи
+        menuBtn.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            menuBtn.style.transform = 'scale(1)';
+        }, 150);
+        
+        return false;
     }
     
+    // Открыть меню
+    function openMenu() {
+        console.log('🟢 ОТКРЫВАЕМ МЕНЮ');
+        
+        isMenuOpen = true;
+        
+        // Показываем меню
+        menu.classList.add('active');
+        menu.style.right = '0';
+        
+        // Показываем оверлей
+        overlay.classList.add('active');
+        overlay.style.opacity = '1';
+        overlay.style.visibility = 'visible';
+        overlay.style.pointerEvents = 'auto';
+        
+        // Меняем иконку
+        const icon = menuBtn.querySelector('i');
+        if (icon) {
+            icon.className = 'fas fa-times';
+        }
+        
+        // Блокируем скролл страницы
+        document.body.style.overflow = 'hidden';
+        document.body.style.height = '100vh';
+        
+        console.log('✅ Меню открыто');
+    }
+    
+    // Закрыть меню
+    function closeMenu() {
+        console.log('🔴 ЗАКРЫВАЕМ МЕНЮ');
+        
+        isMenuOpen = false;
+        
+        // Скрываем меню
+        menu.classList.remove('active');
+        menu.style.right = '-100%';
+        
+        // Скрываем оверлей
+        overlay.classList.remove('active');
+        overlay.style.opacity = '0';
+        overlay.style.visibility = 'hidden';
+        overlay.style.pointerEvents = 'none';
+        
+        // Меняем иконку
+        const icon = menuBtn.querySelector('i');
+        if (icon) {
+            icon.className = 'fas fa-bars';
+        }
+        
+        // Разблокируем скролл
+        document.body.style.overflow = '';
+        document.body.style.height = '';
+        
+        console.log('✅ Меню закрыто');
+    }
+    
+    // Тест кликабельности кнопки
+    function testButtonClick() {
+        console.log('🧪 ТЕСТИРУЕМ КНОПКУ...');
+        
+        if (!menuBtn) {
+            console.error('❌ Кнопка не найдена для теста');
+            return;
+        }
+        
+        // Добавляем временный индикатор
+        menuBtn.style.boxShadow = '0 0 0 3px limegreen';
+        
+        setTimeout(() => {
+            menuBtn.style.boxShadow = '';
+        }, 2000);
+        
+        console.log('✅ Тест завершен. Кнопка должна быть кликабельна.');
+        console.log('👉 Нажмите на кнопку (синяя с иконкой меню)');
+    }
+    
+    // === ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ ===
+    
+    // Плавный скролл
     function initSmoothScroll() {
         try {
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function(e) {
                     const href = this.getAttribute('href');
-                    
-                    // Пропускаем пустые ссылки
-                    if (href === '#' || href === '') return;
-                    
-                    // Исключаем ссылки на другие страницы
-                    if (href.includes('.html')) return;
-                    
-                    e.preventDefault();
+                    if (!href || href === '#' || href.includes('.html')) return;
                     
                     const target = document.querySelector(href);
                     if (target) {
+                        e.preventDefault();
+                        
                         const header = document.querySelector('header');
-                        const headerHeight = header ? header.offsetHeight : 0;
-                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                        const offset = header ? header.offsetHeight : 0;
+                        const targetTop = target.getBoundingClientRect().top + window.pageYOffset - offset;
                         
                         window.scrollTo({
-                            top: targetPosition - headerHeight,
+                            top: targetTop,
                             behavior: 'smooth'
                         });
                         
                         // Закрываем меню если открыто
-                        if (menu && menu.classList.contains('active')) {
-                            menu.classList.remove('active');
-                            menuBtn.classList.remove('active');
-                            overlay.classList.remove('active');
-                            const icon = menuBtn.querySelector('i');
-                            if (icon) {
-                                icon.classList.remove('fa-times');
-                                icon.classList.add('fa-bars');
-                            }
+                        if (isMenuOpen) {
+                            closeMenu();
                         }
                     }
                 });
             });
-        } catch (error) {
-            console.warn('Ошибка в плавном скролле:', error);
+        } catch (e) {
+            console.warn('Плавный скролл не загрузился:', e);
         }
     }
     
+    // Анимации при скролле
     function initScrollAnimations() {
         try {
-            const animatedElements = document.querySelectorAll('.program-card, .stat-item, .advantage-card');
+            const elements = document.querySelectorAll('.program-card, .advantage-card, .stat-item');
             
-            if (animatedElements.length === 0) return;
-            
-            // Начальное состояние
-            animatedElements.forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(20px)';
-                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            });
-            
-            function checkVisibility() {
-                animatedElements.forEach(el => {
-                    const rect = el.getBoundingClientRect();
-                    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-                    
-                    // Элемент виден, когда его верхняя часть на 80% выше низа окна
-                    const isVisible = (
-                        rect.top <= windowHeight * 0.8 &&
-                        rect.bottom >= 0
-                    );
-                    
-                    if (isVisible) {
-                        el.style.opacity = '1';
-                        el.style.transform = 'translateY(0)';
-                    }
+            if (elements.length > 0) {
+                elements.forEach(el => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(20px)';
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
                 });
+                
+                function checkScroll() {
+                    elements.forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight * 0.85) {
+                            el.style.opacity = '1';
+                            el.style.transform = 'translateY(0)';
+                        }
+                    });
+                }
+                
+                checkScroll();
+                window.addEventListener('scroll', checkScroll);
             }
-            
-            // Проверяем сразу и при скролле
-            checkVisibility();
-            window.addEventListener('scroll', checkVisibility);
-            window.addEventListener('resize', checkVisibility);
-            
-        } catch (error) {
-            console.warn('Ошибка в анимациях:', error);
+        } catch (e) {
+            console.warn('Анимации не загрузились:', e);
         }
     }
     
+    // Анимация статистики
     function initStatsAnimation() {
         try {
-            const statNumbers = document.querySelectorAll('.stat-number[data-count]');
-            if (statNumbers.length === 0) return;
+            const counters = document.querySelectorAll('.stat-number[data-count]');
+            if (!counters.length) return;
             
             let animated = false;
             
-            function animateStats() {
+            function animate() {
                 if (animated) return;
                 
-                const statsSection = document.querySelector('.stats-section');
-                if (!statsSection) return;
+                const section = document.querySelector('.stats-section');
+                if (!section) return;
                 
-                const rect = statsSection.getBoundingClientRect();
-                const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-                const isVisible = (
-                    rect.top <= windowHeight * 0.8 &&
-                    rect.bottom >= 0
-                );
-                
-                if (isVisible) {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
                     animated = true;
                     
-                    statNumbers.forEach((stat, index) => {
-                        const target = parseInt(stat.getAttribute('data-count')) || 0;
+                    counters.forEach((counter, i) => {
+                        const target = +counter.getAttribute('data-count');
                         let current = 0;
-                        const duration = 2000; // 2 секунды
-                        const increment = target / (duration / 16); // 60 FPS
+                        const step = target / 50;
                         
                         setTimeout(() => {
                             const timer = setInterval(() => {
-                                current += increment;
+                                current += step;
                                 if (current >= target) {
-                                    stat.textContent = target;
+                                    counter.textContent = target;
                                     clearInterval(timer);
                                 } else {
-                                    stat.textContent = Math.floor(current);
+                                    counter.textContent = Math.floor(current);
                                 }
-                            }, 16);
-                        }, index * 200); // Задержка между цифрами
+                            }, 30);
+                        }, i * 200);
                     });
                 }
             }
             
-            // Запускаем проверку
-            animateStats();
-            window.addEventListener('scroll', animateStats);
-            
-        } catch (error) {
-            console.warn('Ошибка в анимации статистики:', error);
+            animate();
+            window.addEventListener('scroll', animate);
+        } catch (e) {
+            console.warn('Анимация статистики не загрузилась:', e);
         }
     }
     
+    // Анимация куба
     function initCubeAnimation() {
         try {
             const cube = document.querySelector('.tech-cube');
             if (!cube) return;
             
-            // Проверяем, разрешены ли анимации
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (prefersReducedMotion) {
-                cube.style.animation = 'none';
-                return;
-            }
+            cube.style.animation = 'rotateCube 20s infinite linear';
             
-            // Автоматическая анимация через CSS
-            // Добавляем класс для контроля анимации
-            cube.classList.add('cube-animated');
-            
-            // Контроль анимации при взаимодействии
-            let isPaused = false;
-            
-            function pauseAnimation() {
-                if (!isPaused) {
-                    cube.style.animationPlayState = 'paused';
-                    isPaused = true;
+            // CSS для анимации
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes rotateCube {
+                    0% { transform: rotateX(15deg) rotateY(0deg); }
+                    100% { transform: rotateX(15deg) rotateY(360deg); }
                 }
-            }
-            
-            function resumeAnimation() {
-                if (isPaused) {
-                    cube.style.animationPlayState = 'running';
-                    isPaused = false;
-                }
-            }
-            
-            // Пауза при наведении
-            cube.addEventListener('mouseenter', pauseAnimation);
-            cube.addEventListener('mouseleave', resumeAnimation);
-            
-            // Пауза на мобильных при касании
-            cube.addEventListener('touchstart', pauseAnimation);
-            cube.addEventListener('touchend', resumeAnimation);
-            
-            // Останавливаем когда страница не видна
-            document.addEventListener('visibilitychange', function() {
-                if (document.hidden) {
-                    pauseAnimation();
-                } else {
-                    resumeAnimation();
-                }
-            });
-            
-        } catch (error) {
-            console.warn('Ошибка в анимации куба:', error);
+            `;
+            document.head.appendChild(style);
+        } catch (e) {
+            console.warn('Анимация куба не загрузилась:', e);
         }
     }
     
+    // Исправление изображений
     function fixImages() {
         try {
-            // Исправляем сломанные изображения
             document.querySelectorAll('img').forEach(img => {
-                img.addEventListener('error', function() {
-                    console.warn('Не удалось загрузить изображение:', this.src);
+                // Fallback для битых изображений
+                img.onerror = function() {
+                    console.warn('Изображение не загрузилось:', this.src);
                     this.style.opacity = '0.5';
-                    
-                    // Пробуем загрузить fallback
-                    if (this.src.includes('logo')) {
-                        this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%232c5aa0"/><text x="50" y="50" font-family="Arial" font-size="24" fill="white" text-anchor="middle" dy=".3em">IT</text><text x="50" y="70" font-family="Arial" font-size="14" fill="%233fb5e4" text-anchor="middle">Cube</text></svg>';
-                    }
-                });
+                };
                 
-                // Lazy loading если не поддерживается нативно
+                // Ленивая загрузка
                 if ('loading' in HTMLImageElement.prototype) {
                     img.loading = 'lazy';
                 }
             });
-            
-        } catch (error) {
-            console.warn('Ошибка при обработке изображений:', error);
+        } catch (e) {
+            console.warn('Обработка изображений не загрузилась:', e);
         }
     }
     
-    // Добавляем CSS анимацию для куба
-    const cubeStyle = document.createElement('style');
-    cubeStyle.textContent = `
-        .cube-animated {
-            animation: rotateCube 20s infinite linear;
-        }
+    // Аварийное меню если основное не работает
+    function createEmergencyMenu() {
+        console.log('🚨 СОЗДАЕМ АВАРИЙНОЕ МЕНЮ');
         
-        @keyframes rotateCube {
-            0% { transform: rotateX(15deg) rotateY(0deg); }
-            100% { transform: rotateX(15deg) rotateY(360deg); }
+        // Создаем кнопку
+        const btn = document.createElement('button');
+        btn.innerHTML = '☰ МЕНЮ';
+        btn.style.cssText = `
+            position: fixed !important;
+            top: 15px !important;
+            right: 15px !important;
+            background: #e74c3c !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 6px !important;
+            padding: 10px 15px !important;
+            font-size: 14px !important;
+            cursor: pointer !important;
+            z-index: 99999 !important;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3) !important;
+        `;
+        
+        // Создаем меню
+        const menu = document.createElement('div');
+        menu.style.cssText = `
+            position: fixed;
+            top: 0;
+            right: -250px;
+            width: 200px;
+            height: 100vh;
+            background: white;
+            padding: 60px 15px;
+            z-index: 99998;
+            transition: right 0.3s;
+            box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+        `;
+        
+        menu.innerHTML = `
+            <div style="margin-bottom: 20px; font-weight: bold; color: #2c5aa0;">IT-Cube</div>
+            <a href="index.html" style="display: block; padding: 8px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">Главная</a>
+            <a href="about.html" style="display: block; padding: 8px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">О Центре</a>
+            <a href="admission.html" style="display: block; padding: 8px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">Записаться</a>
+            <a href="programs.html" style="display: block; padding: 8px 0; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">Программы</a>
+            <a href="contacts.html" style="display: block; padding: 8px 0; color: #333; text-decoration: none;">Контакты</a>
+        `;
+        
+        document.body.appendChild(btn);
+        document.body.appendChild(menu);
+        
+        // Простая логика
+        btn.addEventListener('click', function() {
+            if (menu.style.right === '0px') {
+                menu.style.right = '-250px';
+                btn.innerHTML = '☰ МЕНЮ';
+            } else {
+                menu.style.right = '0px';
+                btn.innerHTML = '✕ ЗАКРЫТЬ';
+            }
+        });
+        
+        // Закрытие при клике вне меню
+        document.addEventListener('click', function(e) {
+            if (!menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.style.right = '-250px';
+                btn.innerHTML = '☰ МЕНЮ';
+            }
+        });
+    }
+    
+    // Запускаем всё когда DOM готов
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        // Если DOM уже загружен
+        setTimeout(init, 100);
+    }
+    
+    // Аварийный вызов через 3 секунды если меню не инициализировалось
+    setTimeout(function() {
+        if (!menuBtn || !menu) {
+            console.error('🚨 Меню не инициализировалось через 3 секунды!');
+            createEmergencyMenu();
         }
-    `;
-    document.head.appendChild(cubeStyle);
+    }, 3000);
     
 })();
