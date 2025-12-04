@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-Cube | Центр цифрового образования</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Анимация загрузки -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Прогресс скролла -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Кнопка "Наверх" -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <!-- Логотип и название -->
+            <div class="logo-wrapper">
+                <img src="images/logo.png" alt="IT Cube Logo" class="logo-img">
+                <div class="logo-text">IT<span>Cube</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="about.html">О Центре</a></li>
+                    <li><a href="admission.html">Приём 2025-2026</a></li>
+                    <li><a href="programs.html">Программы</a></li>
+                    <li><a href="schedule.html">Расписание</a></li>
+                    <li><a href="news.html">Новости</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <!-- Плавающие элементы -->
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        
+        <div class="container">
+            <h1>Центр цифрового образования <span style="color: var(--accent)">IT-Cube</span></h1>
+            <p>Инновационная площадка для обучения детей и подростков современным информационным технологиям, программированию, искусственному интеллекту и другим направлениям цифровой экономики.</p>
+            <div class="hero-buttons">
+                <a href="admission.html" class="btn">
+                    <i class="fas fa-rocket"></i> Записаться на 2025-2026
+                </a>
+                <a href="programs.html" class="btn btn-secondary">
+                    <i class="fas fa-graduation-cap"></i> Направления обучения
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Основной контент -->
+    <!-- Замените эту секцию на: -->
+
+<div class="page-content">
+    <div class="container">
+        <!-- Заголовок без лишних отступов -->
+        <div class="section-title">
+            <h2>Наши преимущества</h2>
+            <p>IT-Cube предоставляет уникальные возможности для развития цифровых компетенций</p>
+        </div>
+        
+        <div class="content-wrapper">
+            <!-- 3D куб или визуальный элемент -->
+            <div class="visual-element">
+                <div class="tech-cube">
+                    <div class="cube-side front">
+                        <i class="fas fa-code"></i>
+                        <span>Код</span>
+                    </div>
+                    <div class="cube-side back">
+                        <i class="fas fa-robot"></i>
+                        <span>Роботы</span>
+                    </div>
+                    <div class="cube-side right">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <span>VR/AR</span>
+                    </div>
+                    <div class="cube-side left">
+                        <i class="fas fa-brain"></i>
+                        <span>AI</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Блоки преимуществ -->
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Современное оборудование</h3>
+                        <p>Занятия проходят в оборудованных компьютерных классах с современной техникой и лицензионным программным обеспечением.</p>
+                        <div class="card-features">
+                            <span><i class="fas fa-check"></i> VR/AR зона</span>
+                            <span><i class="fas fa-check"></i> 3D принтеры</span>
+                            <span><i class="fas fa-check"></i> Робототехника</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="advantage-card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Квалифицированные педагоги</h3>
+                        <p>Опытные преподаватели и практикующие IT-специалисты, прошедшие специальную подготовку.</p>
+                        <div class="card-features">
+                            <span><i class="fas fa-check"></i> 10+ экспертов</span>
+                            <span><i class="fas fa-check"></i> Опыт от 5 лет</span>
+                            <span><i class="fas fa-check"></i> Сертификаты</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="advantage-card">
+                    <div class="card-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Проектный подход</h3>
+                        <p>Обучение строится на основе реальных проектов, которые можно добавить в портфолио для будущей карьеры.</p>
+                        <div class="card-features">
+                            <span><i class="fas fa-check"></i> Хакатоны</span>
+                            <span><i class="fas fa-check"></i> Стартапы</span>
+                            <span><i class="fas fa-check"></i> Портфолио</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Статистика отдельным блоком -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-label">Учеников</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-label">Направлений</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">Проектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-label">Экспертов</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-cube"></i> IT-Cube
+                    </div>
+                    <p>Центр цифрового образования для детей и подростков. Современные IT-технологии, программирование, робототехника и многое другое.</p>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О Центре</a></li>
+                        <li><a href="admission.html">Приём 2025-2026</a></li>
+                        <li><a href="programs.html">Программы обучения</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <span>пгт. Нижний-Бестях, ул. Алданская 13, 1 этаж</span></p>
+                    <p><i class="fas fa-phone"></i> <span>+7-964-423-1031</span></p>
+                    <p><i class="fas fa-envelope"></i> 
+                        <span>
+                            tcdytt@yandex.ru - МАУДО "ЦДЮТТ"<br>
+                            itcubemk24@gmail.com - ЦЦОД "It-Куб"
+                        </span>
+                    </p>
+                    <p><i class="fas fa-clock"></i> <span>Пн-Сб: 8:00-18:00</span></p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Центр цифрового образования IT-Cube. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание занятий - IT-Cube</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+         <div class="header-container">
+            <!-- Логотип и название на одной линии -->
+            <div class="logo-wrapper">
+                <img src="images/logo.png" alt="IT Cube Logo" class="logo-img">
+                <div class="logo-text">IT<span>Cube</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О Центре</a></li>
+                      <li><a href="admission.html">Приём 2025-2026</a></li>
+                    <li><a href="schedule.html" class="active">Расписание</a></li>
+                    <li><a href="news.html">Новости</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Расписание занятий</h1>
+            <p>Расписание на 2024-2025 учебный год (первое полугодие)</p>
+        </div>
+    </section>
+    
+    <div class="page-content">
+        <div class="container">
+            <div class="content-card">
+                <h3>Фильтр расписания</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                    <button class="btn" style="padding: 10px 20px; font-size: 0.9rem; background-color: var(--primary);">Все направления</button>
+                    <button class="btn" style="padding: 10px 20px; font-size: 0.9rem; background-color: #f8f9fa; color: var(--dark);">Программирование</button>
+                    <button class="btn" style="padding: 10px 20px; font-size: 0.9rem; background-color: #f8f9fa; color: var(--dark);">Робототехника</button>
+                    <button class="btn" style="padding: 10px 20px; font-size: 0.9rem; background-color: #f8f9fa; color: var(--dark);">Дизайн</button>
+                    <button class="btn" style="padding: 10px 20px; font-size: 0.9rem; background-color: #f8f9fa; color: var(--dark);">VR/AR</button>
+                </div>
+                <p style="color: var(--gray);">Расписание может корректироваться. Актуальное расписание уточняйте у администратора.</p>
+            </div>
+            
+            <div class="content-card">
+                <h3>Понедельник</h3>
+                <div style="overflow-x: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Время</th>
+                                <th>Программа</th>
+                                <th>Группа</th>
+                                <th>Преподаватель</th>
+                                <th>Кабинет</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15:00 - 16:30</td>
+                                <td>Программирование на Python (начинающие)</td>
+                                <td>Группа П-1</td>
+                                <td>Сидоров А.В.</td>
+                                <td>Каб. 201</td>
+                            </tr>
+                            <tr>
+                                <td>16:45 - 18:15</td>
+                                <td>Мобильная робототехника</td>
+                                <td>Группа Р-1</td>
+                                <td>Козлова Е.А.</td>
+                                <td>Каб. 103</td>
+                            </tr>
+                            <tr>
+                                <td>18:30 - 20:00</td>
+                                <td>Программирование на Python (продвинутые)</td>
+                                <td>Группа П-2</td>
+                                <td>Сидоров А.В.</td>
+                                <td>Каб. 201</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3>Вторник</h3>
+                <div style="overflow-x: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Время</th>
+                                <th>Программа</th>
+                                <th>Группа</th>
+                                <th>Преподаватель</th>
+                                <th>Кабинет</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15:00 - 16:30</td>
+                                <td>Графический дизайн</td>
+                                <td>Группа Д-1</td>
+                                <td>Кузнецова А.М.</td>
+                                <td>Каб. 202</td>
+                            </tr>
+                            <tr>
+                                <td>16:45 - 18:15</td>
+                                <td>Основы алгоритмики (7-9 лет)</td>
+                                <td>Группа А-1</td>
+                                <td>Петрова О.С.</td>
+                                <td>Каб. 101</td>
+                            </tr>
+                            <tr>
+                                <td>18:30 - 20:00</td>
+                                <td>Кибербезопасность</td>
+                                <td>Группа К-1</td>
+                                <td>Васильев М.А.</td>
+                                <td>Каб. 203</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3>Среда</h3>
+                <div style="overflow-x: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Время</th>
+                                <th>Программа</th>
+                                <th>Группа</th>
+                                <th>Преподаватель</th>
+                                <th>Кабинет</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15:00 - 16:30</td>
+                                <td>Программирование на Python (продолжающие)</td>
+                                <td>Группа П-3</td>
+                                <td>Сидоров А.В.</td>
+                                <td>Каб. 201</td>
+                            </tr>
+                            <tr>
+                                <td>16:45 - 18:15</td>
+                                <td>Веб-разработка</td>
+                                <td>Группа В-1</td>
+                                <td>Иванов А.П.</td>
+                                <td>Каб. 205</td>
+                            </tr>
+                            <tr>
+                                <td>18:30 - 20:00</td>
+                                <td>Искусственный интеллект</td>
+                                <td>Группа И-1</td>
+                                <td>Федорова О.С.</td>
+                                <td>Каб. 204</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3>Четверг</h3>
+                <div style="overflow-x: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Время</th>
+                                <th>Программа</th>
+                                <th>Группа</th>
+                                <th>Преподаватель</th>
+                                <th>Кабинет</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15:00 - 16:30</td>
+                                <td>Мобильная робототехника (продвинутые)</td>
+                                <td>Группа Р-2</td>
+                                <td>Козлова Е.А.</td>
+                                <td>Каб. 103</td>
+                            </tr>
+                            <tr>
+                                <td>16:45 - 18:15</td>
+                                <td>VR/AR разработка</td>
+                                <td>Группа V-1</td>
+                                <td>Николаев И.О.</td>
+                                <td>Каб. 104</td>
+                            </tr>
+                            <tr>
+                                <td>18:30 - 20:00</td>
+                                <td>Программирование на Java</td>
+                                <td>Группа J-1</td>
+                                <td>Смирнов П.В.</td>
+                                <td>Каб. 201</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3>Пятница</h3>
+                <div style="overflow-x: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Время</th>
+                                <th>Программа</th>
+                                <th>Группа</th>
+                                <th>Преподаватель</th>
+                                <th>Кабинет</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15:00 - 16:30</td>
+                                <td>Графический дизайн (продвинутые)</td>
+                                <td>Группа Д-2</td>
+                                <td>Кузнецова А.М.</td>
+                                <td>Каб. 202</td>
+                            </tr>
+                            <tr>
+                                <td>16:45 - 18:15</td>
+                                <td>Основы программирования (Scratch)</td>
+                                <td>Группа S-1</td>
+                                <td>Петрова О.С.</td>
+                                <td>Каб. 101</td>
+                            </tr>
+                            <tr>
+                                <td>18:30 - 20:00</td>
+                                <td>Кибербезопасность (продвинутые)</td>
+                                <td>Группа К-2</td>
+                                <td>Васильев М.А.</td>
+                                <td>Каб. 203</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3>Суббота</h3>
+                <div style="overflow-x: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Время</th>
+                                <th>Программа</th>
+                                <th>Группа</th>
+                                <th>Преподаватель</th>
+                                <th>Кабинет</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10:00 - 11:30</td>
+                                <td>Программирование для начинающих</td>
+                                <td>Группа Н-1</td>
+                                <td>Сидоров А.В.</td>
+                                <td>Каб. 201</td>
+                            </tr>
+                            <tr>
+                                <td>11:45 - 13:15</td>
+                                <td>Робототехника LEGO</td>
+                                <td>Группа Р-3</td>
+                                <td>Козлова Е.А.</td>
+                                <td>Каб. 103</td>
+                            </tr>
+                            <tr>
+                                <td>13:30 - 15:00</td>
+                                <td>Создание игр на Unity</td>
+                                <td>Группа U-1</td>
+                                <td>Николаев И.О.</td>
+                                <td>Каб. 104</td>
+                            </tr>
+                            <tr>
+                                <td>15:15 - 16:45</td>
+                                <td>Проектная лаборатория</td>
+                                <td>Группа ПЛ-1</td>
+                                <td>Иванов А.П.</td>
+                                <td>Коворкинг</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3>Примечания</h3>
+                <ul style="padding-left: 20px;">
+                    <li>Занятия начинаются с 16 сентября 2024 года</li>
+                    <li>Продолжительность одного занятия - 90 минут (2 академических часа)</li>
+                    <li>Перерыв между занятиями - 15 минут</li>
+                    <li>В дни школьных каникул расписание может меняться</li>
+                    <li>Для записи на занятия необходимо заполнить заявку на сайте</li>
+                    <li>По всем вопросам обращаться к администратору: +7 (495) 123-45-67</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-cube"></i> IT-Cube
+                    </div>
+                    <p>Центр цифрового образования для детей и подростков. Современные IT-технологии, программирование, робототехника и многое другое.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                     <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О Центре</a></li>
+                        <li><a href="admission.html">Приём 2025-2026</a></li>
+                        <li><a href="programs.html">Программы обучения</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> пгт. Нижний-Бестях, ул. ​Алданская 13, 1 этаж</p>
+                    <p><i class="fas fa-phone"></i> +7-964-423-1031/p>
+                    <p><i class="fas fa-envelope"></i> tcdytt@yandex.ru - МАУДО "ЦДЮТТ", itcubemk24@gmail.com - ЦЦОД "It-Куб"</p>
+                    <p><i class="fas fa-clock"></i> Пн-Сб: 8:00-18:00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Центр цифрового образования IT-Cube. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
